@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shun — 海外挑戦モチベーター</title>
+<meta name="description" content="AIエンジニア × 俳優 × 英語コーチ。東京 ⇄ Hanoi ⇄ Oxford。英語なんてさっさと終わらせて、おもろい人生を。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+:root {
+  --bg: #0A0A0A;
+  --bg-alt: #121212;
+  --bg-card: #181818;
+  --bg-elevated: #1F1F1F;
+  --text: #FFFFFF;
+  --text-secondary: #B5B5B5;
+  --text-tertiary: #6E6E6E;
+  --accent: #D4AF37;
+  --accent-soft: rgba(212, 175, 55, 0.15);
+  --line-green: #06C755;
+  --line-green-hover: #05A847;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.16);
+
+  --serif-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+  --sans-jp: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  --serif-en: 'Playfair Display', Georgia, serif;
+  --sans-en: 'Inter', system-ui, sans-serif;
+
+  --container: 1200px;
+  --container-narrow: 760px;
+}
+
+/* ==========================================================================
+   Reset / Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans-jp);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.85;
+  font-weight: 400;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 2rem; }
+.container--narrow { max-width: var(--container-narrow); }
+
+.eyebrow {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.875rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.section-title {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-family: var(--serif-jp);
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  letter-spacing: 0.05em;
+}
+
+.section-divider {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--accent);
+  margin: 2.5rem 0;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal--delay-1 { transition-delay: 0.15s; }
+.reveal--delay-2 { transition-delay: 0.3s; }
+.reveal--delay-3 { transition-delay: 0.45s; }
+
+/* ==========================================================================
+   Photo placeholders (差し替え用)
+   ========================================================================== */
+.photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+}
+.photo::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255,255,255,0.35);
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.875rem;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0.5rem 1.25rem;
+  background: rgba(10,10,10,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  z-index: 2;
+}
+.photo--hero::before {
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(212,175,55,0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(50,40,30,0.7) 0%, transparent 60%),
+    linear-gradient(180deg, #1f1612 0%, #0a0a0a 100%);
+}
+.photo--student::before {
+  background:
+    radial-gradient(ellipse at 40% 50%, rgba(80,90,110,0.5) 0%, transparent 60%),
+    linear-gradient(180deg, #181b22 0%, #0a0a0a 100%);
+}
+.photo--handball::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(140,80,40,0.35) 0%, transparent 60%),
+    linear-gradient(180deg, #1a120c 0%, #0a0a0a 100%);
+}
+.photo--cebu::before {
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(220,140,60,0.3) 0%, transparent 55%),
+    linear-gradient(180deg, #1c140a 0%, #0a0a0a 100%);
+}
+.photo--hanoi::before {
+  background:
+    radial-gradient(ellipse at 40% 60%, rgba(200,120,40,0.35) 0%, transparent 55%),
+    linear-gradient(180deg, #1a1408 0%, #0a0a0a 100%);
+}
+.photo--tiktok::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(0,180,180,0.3) 0%, transparent 60%),
+    linear-gradient(135deg, #0c1a1a 0%, #0a0a0a 100%);
+}
+.photo--movie::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(160,40,60,0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #1a0a10 0%, #0a0a0a 100%);
+}
+.photo--oxford::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(60,80,140,0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #0c1018 0%, #0a0a0a 100%);
+}
+.photo--video::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(80,80,80,0.4) 0%, transparent 60%),
+    linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+.photo--video .play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.photo--video .play-icon::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 14px solid rgba(255,255,255,0.8);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 4px;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10,10,10,0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s ease;
+}
+.site-nav.is-scrolled { padding: 0.875rem 2rem; }
+.nav-brand {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 1.125rem;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+.nav-links { display: flex; gap: 2.25rem; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  font-family: var(--sans-en);
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--text); }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .site-nav { padding: 1rem 1.25rem; }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero .photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, transparent 30%, rgba(10,10,10,0.4) 60%, rgba(10,10,10,0.95) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 2rem 5rem;
+  max-width: var(--container);
+  width: 100%;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 0.875rem;
+  letter-spacing: 4px;
+  margin-bottom: 1.75rem;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 5vw, 4rem);
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.6);
+}
+.hero h1 .accent { color: var(--accent); }
+.hero-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-family: var(--sans-en);
+  letter-spacing: 3px;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: var(--text-tertiary);
+  font-family: var(--sans-en);
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+.scroll-cue::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: var(--text-tertiary);
+  margin: 0.875rem auto 0;
+  animation: scrollLine 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   Tagline strip
+   ========================================================================== */
+.tagline-strip {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.tagline-strip .role {
+  font-family: var(--serif-jp);
+  font-size: clamp(1.125rem, 2.4vw, 1.625rem);
+  font-weight: 700;
+  margin-bottom: 0.875rem;
+  letter-spacing: 0.06em;
+}
+.tagline-strip .role .sep {
+  display: inline-block;
+  margin: 0 0.5em;
+  color: var(--accent);
+  font-weight: 400;
+}
+.tagline-strip .location {
+  font-family: var(--sans-en);
+  color: var(--text-secondary);
+  letter-spacing: 4px;
+  font-size: 0.8rem;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   LINE CTA Button
+   ========================================================================== */
+.line-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 2.4rem;
+  background: var(--line-green);
+  color: white;
+  font-family: var(--sans-jp);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  border-radius: 100px;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(6,199,85,0.18);
+}
+.line-cta:hover {
+  background: var(--line-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(6,199,85,0.32);
+}
+.line-cta .line-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.line-cta--lg { padding: 1.15rem 2.75rem; font-size: 1rem; }
+.line-cta--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+.line-cta--ghost:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--text-secondary);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Story chapters
+   ========================================================================== */
+.story { background: var(--bg); }
+.chapter {
+  position: relative;
+  padding: 0 0 7rem;
+}
+.chapter-photo {
+  position: relative;
+  height: 90vh;
+  min-height: 520px;
+}
+.chapter-photo .photo { position: absolute; inset: 0; }
+.chapter-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.4) 0%, transparent 30%, rgba(10,10,10,0.7) 75%, var(--bg) 100%);
+  z-index: 1;
+}
+.chapter-photo-content {
+  position: absolute;
+  bottom: 4rem;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 0 2rem;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.chapter-number {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.chapter-title {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: clamp(1.625rem, 3.6vw, 2.75rem);
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+}
+.chapter-body {
+  max-width: var(--container-narrow);
+  margin: 4rem auto 0;
+  padding: 0 2rem;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 2.1;
+}
+.chapter-body p { margin-bottom: 1.4rem; }
+.chapter-body p:last-child { margin-bottom: 0; }
+.chapter-body strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Chapter 2 - 2枚切替 */
+.chapter--two .chapter-photo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.chapter--two .chapter-photo .photo { position: relative; inset: auto; }
+.chapter-title-block {
+  max-width: var(--container);
+  margin: 4rem auto 2rem;
+  padding: 0 2rem;
+}
+.chapter--two .chapter-body { margin-top: 2.5rem; }
+@media (max-width: 768px) {
+  .chapter--two .chapter-photo {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: auto;
+  }
+  .chapter--two .chapter-photo .photo { min-height: 50vh; }
+}
+
+/* Chapter 4 - 3枚モンタージュ */
+.evidence-montage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: var(--container);
+  margin: 4rem auto 0;
+  padding: 0 2rem;
+}
+.evidence-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.evidence-card .photo { position: absolute; inset: 0; }
+.evidence-card .label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 3;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.9) 80%);
+}
+.evidence-card .label-num {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.evidence-card .label-text {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+@media (max-width: 768px) {
+  .evidence-montage { grid-template-columns: 1fr; gap: 0.75rem; }
+  .evidence-card { aspect-ratio: 16/10; }
+}
+
+/* ==========================================================================
+   Bridge
+   ========================================================================== */
+.bridge {
+  background: var(--bg-alt);
+  padding: 8rem 2rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.bridge-inner { max-width: var(--container-narrow); margin: 0 auto; }
+.bridge p {
+  font-family: var(--serif-jp);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.8vw, 1.4rem);
+  line-height: 2;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.04em;
+}
+.bridge p:last-child { margin-bottom: 0; }
+.bridge .accent-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  margin: 0 auto 3rem;
+}
+
+/* Note article card */
+.note-card-wrap {
+  max-width: var(--container-narrow);
+  margin: 4rem auto 0;
+  padding: 0 2rem;
+}
+.note-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  align-items: center;
+  transition: all 0.3s;
+}
+.note-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.note-card-thumb {
+  aspect-ratio: 1;
+  position: relative;
+}
+.note-card-meta {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.note-card-title {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+.note-card-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .note-card { grid-template-columns: 1fr; }
+  .note-card-thumb { aspect-ratio: 16/10; }
+}
+
+/* ==========================================================================
+   Service section common
+   ========================================================================== */
+.service-section {
+  position: relative;
+  padding: 8rem 2rem;
+  background: var(--bg);
+}
+.service-section--alt { background: var(--bg-alt); }
+.service-hero-photo {
+  position: relative;
+  height: 70vh;
+  min-height: 460px;
+  margin: 0 -2rem 6rem;
+  overflow: hidden;
+}
+.service-hero-photo .photo { position: absolute; inset: 0; }
+.service-hero-photo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, transparent 40%, rgba(10,10,10,0.7) 80%, var(--bg) 100%);
+}
+.service-hero-photo--alt .service-hero-photo-overlay {
+  background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, transparent 40%, rgba(10,10,10,0.6) 80%, var(--bg-alt) 100%);
+}
+.service-hero-photo-content {
+  position: absolute;
+  bottom: 4rem;
+  left: 0; right: 0;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+}
+.service-intro {
+  max-width: var(--container-narrow);
+  margin: 0 auto 6rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 2.05;
+}
+
+/* ==========================================================================
+   Coaching - Testimonials grid
+   ========================================================================== */
+.testimonials-heading {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.testimonials-heading h3 {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: 0.04em;
+}
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: var(--container);
+  margin: 0 auto 8rem;
+}
+.testimonial {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2rem 1.75rem;
+  transition: all 0.3s;
+}
+.testimonial:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.testimonial-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  position: relative;
+}
+.testimonial-photo .photo { position: absolute; inset: 0; }
+.testimonial-photo .photo::after {
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  padding: 0.2rem 0.5rem;
+}
+.testimonial-meta {
+  font-family: var(--sans-en);
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.875rem;
+}
+.testimonial-quote {
+  font-family: var(--serif-jp);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.testimonial-quote::before { content: '"'; font-family: var(--serif-en); font-size: 1.5em; color: var(--accent); margin-right: 0.1em; vertical-align: -0.1em; }
+@media (max-width: 900px) {
+  .testimonials { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .testimonials { grid-template-columns: 1fr; }
+}
+
+/* Videos pair */
+.video-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: var(--container);
+  margin: 0 auto 8rem;
+}
+.video-card { position: relative; aspect-ratio: 16/9; overflow: hidden; border: 1px solid var(--border); }
+.video-card .photo { position: absolute; inset: 0; }
+.video-card .video-caption {
+  position: absolute;
+  bottom: 1rem; left: 1rem;
+  z-index: 3;
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--text);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  background: rgba(10,10,10,0.7);
+  padding: 0.4rem 0.875rem;
+  border-radius: 2px;
+}
+@media (max-width: 768px) {
+  .video-pair { grid-template-columns: 1fr; }
+}
+
+/* Service detail block */
+.service-detail {
+  max-width: var(--container-narrow);
+  margin: 0 auto 6rem;
+}
+.service-detail-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 2rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+.service-detail-row:last-child { border-bottom: none; }
+.service-detail-label {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.service-detail-value {
+  font-family: var(--serif-jp);
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: var(--text);
+}
+@media (max-width: 600px) {
+  .service-detail-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.5rem 0; }
+}
+
+/* Status callout (募集停止) */
+.status-callout {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+}
+.status-callout-eyebrow {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.status-callout p {
+  font-family: var(--serif-jp);
+  font-weight: 400;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 2;
+  margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   Oboeru section
+   ========================================================================== */
+.oboeru-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: var(--container);
+  margin: 0 auto 6rem;
+}
+.feature-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.5rem;
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 1.125rem;
+}
+.feature-title {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: 0.875rem;
+  letter-spacing: 0.04em;
+}
+.feature-desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+@media (max-width: 768px) {
+  .oboeru-features { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+/* App preview */
+.app-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: var(--container);
+  margin: 0 auto 6rem;
+  align-items: center;
+}
+.app-preview-screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.app-screen {
+  aspect-ratio: 9/19.5;
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+}
+.app-screen .photo { position: absolute; inset: 0; border-radius: 28px; }
+.app-screen .photo::after { font-size: 0.7rem; }
+.app-screen:nth-child(2) { transform: translateY(2rem); }
+.app-preview-text h3 {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 1.875rem);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.04em;
+}
+.app-preview-text p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 2;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 900px) {
+  .app-preview { grid-template-columns: 1fr; gap: 3rem; }
+  .app-preview-screens { max-width: 360px; margin: 0 auto; }
+}
+
+/* CM video */
+.cm-video {
+  max-width: 920px;
+  margin: 0 auto 6rem;
+}
+.cm-video-frame { position: relative; aspect-ratio: 16/9; overflow: hidden; border: 1px solid var(--border); }
+.cm-video-frame .photo { position: absolute; inset: 0; }
+
+/* Limited offer */
+.limited-offer {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.02) 100%);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  padding: 4rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.limited-offer::before, .limited-offer::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--accent);
+}
+.limited-offer::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.limited-offer::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+.limited-offer-eyebrow {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: 5px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.limited-offer h3 {
+  font-family: var(--serif-jp);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+}
+.limited-offer-flow {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  font-family: var(--sans-en);
+  letter-spacing: 1px;
+}
+@media (max-width: 600px) {
+  .limited-offer { padding: 3rem 1.5rem; }
+}
+
+/* ==========================================================================
+   SNS Section
+   ========================================================================== */
+.sns-section {
+  padding: 7rem 2rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.sns-section-title {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: 4px;
+  margin-bottom: 0.5rem;
+}
+.sns-section-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 3.5rem;
+}
+.sns-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.sns-link {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all 0.3s;
+  color: var(--text-secondary);
+}
+.sns-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.sns-link svg {
+  width: 24px;
+  height: 24px;
+}
+.sns-link-label {
+  font-family: var(--sans-en);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--bg-alt);
+  padding: 5rem 2rem 3rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.footer-final-cta {
+  max-width: var(--container-narrow);
+  margin: 0 auto 4rem;
+}
+.footer-final-cta p {
+  font-family: var(--serif-jp);
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.footer-meta {
+  border-top: 1px solid var(--border);
+  padding-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.footer-brand {
+  font-family: var(--serif-en);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.footer-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  font-family: var(--sans-en);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--text); }
+.footer-copy {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  font-family: var(--sans-en);
+}
+@media (max-width: 640px) {
+  .footer-meta { flex-direction: column; }
+}
+
+/* ==========================================================================
+   Section labels (Section eyebrow / large index)
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+.section-index {
+  font-family: var(--serif-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     Navigation
+     ============================================================ -->
+<header class="site-nav" id="siteNav">
+  <a href="#" class="nav-brand">Shun</a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#oboeru">Oboeru</a></li>
+    <li><a href="#sns">SNS</a></li>
+  </ul>
+</header>
+
+<!-- ============================================================
+     Hero
+     ============================================================ -->
+<section class="hero">
+  <div class="photo photo--hero" data-label="[ HERO PHOTO / 着物カット フルブリード ]"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">Shun &middot; Global Coach</div>
+    <h1 class="reveal reveal--delay-1">英語なんてさっさと終わらせて、<br>おもろい人生を<span class="accent">🌍</span></h1>
+    <div class="hero-subtitle reveal reveal--delay-2">A story of a man who was bad at languages.</div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ============================================================
+     Tagline strip
+     ============================================================ -->
+<section class="tagline-strip">
+  <div class="role reveal">AIエンジニア<span class="sep">/</span>俳優<span class="sep">/</span>英語コーチ</div>
+  <div class="location reveal reveal--delay-1">Tokyo &nbsp;⇄&nbsp; Hanoi &nbsp;⇄&nbsp; Oxford</div>
+  <a href="#line-cta" class="line-cta reveal reveal--delay-2">
+    <svg class="line-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.66 2 10.18c0 2.62 1.6 4.95 4.1 6.5-.18.66-.66 2.4-.76 2.78-.12.48.18.48.38.34.16-.1 2.46-1.68 3.46-2.36.92.13 1.86.2 2.82.2 5.52 0 10-3.66 10-8.18S17.52 2 12 2z"/></svg>
+    Shunと繋がる &middot; LINE
+  </a>
+</section>
+
+<!-- ============================================================
+     Story
+     ============================================================ -->
+<section class="story" id="story">
+
+  <!-- Chapter 1 -->
+  <article class="chapter chapter--one">
+    <div class="chapter-photo">
+      <div class="photo photo--student" data-label="[ Ch.1 / 学生時代の写真 or 素の表情 ]"></div>
+      <div class="chapter-photo-overlay"></div>
+      <div class="chapter-photo-content">
+        <div class="chapter-number reveal">Chapter 01</div>
+        <h2 class="chapter-title reveal reveal--delay-1">英語が、いちばん苦手だった</h2>
+      </div>
+    </div>
+    <div class="chapter-body reveal">
+      <p>国語も英語も、平均点を超えた記憶があんまりない。<br>言語ってやつが、自分にはほんとに向いてなかった。</p>
+      <p>サボってたわけじゃない。<br>誰よりも単語帳をめくってた自負はある。<br>それでも、点は取れなかった。</p>
+      <p>高校で、学年で一番頭のいい友達に出会って、そこから少しずつ勉強のコツを掴んでいった。<br>理系科目は、伸びた。<br>でも、<strong>英語と国語だけは、最後まで自分のものにならなかった</strong>。</p>
+      <p>そのまま、なんとか名古屋大学に入った。</p>
+    </div>
+  </article>
+
+  <!-- Chapter 2 -->
+  <article class="chapter chapter--two">
+    <div class="chapter-photo">
+      <div class="photo photo--handball" data-label="[ Ch.2-A / ハンドボール部活時代 ]"></div>
+      <div class="photo photo--cebu" data-label="[ Ch.2-B / セブ島留学 ]"></div>
+    </div>
+    <div class="chapter-title-block">
+      <div class="chapter-number reveal">Chapter 02</div>
+      <h2 class="chapter-title reveal reveal--delay-1">憧れていた。でも、行けなかった</h2>
+    </div>
+    <div class="chapter-body reveal">
+      <p>大学に入っても、海外への憧れはずっとあった。<br>ただ、ハンドボール部に入っちゃってたから、留学っていう選択肢は最初からなかった。</p>
+      <p>部活を引退したのは、4年生の時。<br>そこで初めて、フィリピンのセブに短期で飛んだ。</p>
+      <p>そこで出会った人たちが、<strong>ほんとに眩しかった</strong>。<br>いつかこの人たちと、英語で、いろんな国でプロジェクトを動かせる人間になりたい。<br>漠然と、そう思った。</p>
+      <p>帰国してから、海外の大学院を受験するって意気込んでた。<br>でも、周りはみんなストレートで同じ研究室に進んでて。<br>自分の中の「どこに行きたいか」が、教授にも、自分にも、うまく言葉にできなかった。</p>
+      <p>気づいたら、流されるように、同じ研究室に進んでいた。</p>
+    </div>
+  </article>
+
+  <!-- Chapter 3 -->
+  <article class="chapter chapter--three">
+    <div class="chapter-photo">
+      <div class="photo photo--hanoi" data-label="[ Ch.3 / Hanoi or ベトナム仕事中 ]"></div>
+      <div class="chapter-photo-overlay"></div>
+      <div class="chapter-photo-content">
+        <div class="chapter-number reveal">Chapter 03</div>
+        <h2 class="chapter-title reveal reveal--delay-1">もう一度、自分の軸で選ぶ</h2>
+      </div>
+    </div>
+    <div class="chapter-body reveal">
+      <p>大学院では、長期で海外の大学院に行けるプログラムがあった。<br>応募しようと動き出した瞬間に、コロナが直撃した。<br>それも、行けなかった。</p>
+      <p>ただ、コロナで時間ができたのは、結果的にはよかったと思う。<br>ひとり、自分と向き合う時間ができて、改めて思った。<br><strong>やっぱり、海外に行きたい。</strong></p>
+      <p>視野を「海外就職」に切り替えた。<br>たまたま出会ったのが、ベトナムのAIスタートアップだった。</p>
+      <p>大手に進んだ同期の、3分の1くらいの給与。<br>周りからは「もうちょっと考えた方がいい」って言われた。<br>それでも、自分の意志を尊重したくて、すでに海外で働いてる先輩たちにめちゃくちゃ話を聞いて、自分を奮い立たせた。</p>
+      <p>3週間の隔離を経て、ベトナムに飛んだ。</p>
+    </div>
+  </article>
+
+  <!-- Chapter 4 -->
+  <article class="chapter chapter--four">
+    <div class="chapter-photo">
+      <div class="photo photo--tiktok" data-label="[ Ch.4 / 着物カット or 多拠点写真 ]"></div>
+      <div class="chapter-photo-overlay"></div>
+      <div class="chapter-photo-content">
+        <div class="chapter-number reveal">Chapter 04</div>
+        <h2 class="chapter-title reveal reveal--delay-1">爪痕を、残しはじめている</h2>
+      </div>
+    </div>
+    <div class="chapter-body reveal">
+      <p>ベトナムで、何か爪痕を残したかった。<br>だからTikTokを始めた。ダウンロードしたこともなかったのに。</p>
+      <p>続けてたら、<strong>1本の動画が1000万回再生された</strong>。<br>街を歩けば、声をかけられるようになった。<br>そこから、ベトナムの映画に出る話まで来た。</p>
+      <p>並行して、ずっと好きだったハンドボールを、国を越えて続けてきた。<br>ベトナムでは外国人チームを立ち上げて、ベトナム代表と試合をした。<br>去年は半年、イギリスに住んで、<strong>オックスフォード大学のハンドボール部</strong>でプレーした。<br>いまはベトナムに戻ってるけど、選手登録は今も続けてる。</p>
+    </div>
+    <!-- 証拠モンタージュ -->
+    <div class="evidence-montage reveal">
+      <div class="evidence-card">
+        <div class="photo photo--tiktok" data-label="[ TikTok バズ動画 サムネ ]"></div>
+        <div class="label">
+          <span class="label-num">Evidence 01</span>
+          <span class="label-text">TikTok &middot; 1,000万回再生</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="photo photo--movie" data-label="[ ベトナム映画 シーン or ポスター ]"></div>
+        <div class="label">
+          <span class="label-num">Evidence 02</span>
+          <span class="label-text">ベトナム映画 &middot; 出演</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="photo photo--oxford" data-label="[ Oxford ハンドボール部 ]"></div>
+        <div class="label">
+          <span class="label-num">Evidence 03</span>
+          <span class="label-text">Oxford University &middot; Handball</span>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================================================
+     Bridge
+     ============================================================ -->
+<section class="bridge">
+  <div class="bridge-inner">
+    <span class="accent-line"></span>
+    <p class="reveal">セブで眩しかった、あの「英語でいろんな国を行き来する人間」に、少しずつ近づいてる気がする。</p>
+    <p class="reveal reveal--delay-1">でも、ここまで来るのに、ほんとにたくさん流されたし、たくさん遠回りした。</p>
+    <p class="reveal reveal--delay-2">言語が苦手で、行きたい場所を言葉にできなかった自分だからこそ、<br>伝えられることがあると思ってる。</p>
+    <p class="reveal reveal--delay-3" style="margin-top:2.5rem; color:var(--accent);">だから今、英語コーチングと、Oboeruっていうアプリを作ってる。</p>
+  </div>
+
+  <!-- Note article card -->
+  <div class="note-card-wrap">
+    <a href="#" class="note-card reveal">
+      <div class="note-card-thumb">
+        <div class="photo" data-label="[ Note 記事サムネ ]"></div>
+      </div>
+      <div>
+        <div class="note-card-meta">More on Note</div>
+        <div class="note-card-title">もっと知りたい人へ — 自己紹介Note</div>
+        <div class="note-card-desc">Note記事のディスクリプション。長めの自己紹介記事のサマリーをここに。リンクは差し替え可。</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     Coaching
+     ============================================================ -->
+<section class="service-section" id="coaching">
+  <div class="service-hero-photo">
+    <div class="photo photo--student" data-label="[ Coaching Hero / 授業中の真剣な横顔 ]"></div>
+    <div class="service-hero-photo-overlay"></div>
+    <div class="service-hero-photo-content">
+      <div class="section-index reveal">Section 01</div>
+      <h2 class="section-title reveal reveal--delay-1">英語コーチング</h2>
+      <p class="section-subtitle reveal reveal--delay-2">おもろい人生のための、最短ルート</p>
+    </div>
+  </div>
+
+  <div class="service-intro reveal">
+    <p>言語が苦手だった自分が、海外でプロジェクトを動かすところまで辿り着いた経験を、まるごと渡したい。<br>英語ができないって、能力じゃなくて「やり方の問題」だと思ってる。</p>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials-heading">
+    <h3 class="reveal">受講生の声</h3>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial reveal">
+      <div class="testimonial-photo"><div class="photo" data-label="[ 受講生 ]"></div></div>
+      <div class="testimonial-meta">A.K &middot; 30s &middot; IT</div>
+      <div class="testimonial-quote">Shunさんと出会わなかったら、英語、まじで諦めてました。</div>
+    </div>
+    <div class="testimonial reveal reveal--delay-1">
+      <div class="testimonial-photo"><div class="photo" data-label="[ 受講生 ]"></div></div>
+      <div class="testimonial-meta">M.T &middot; 20s &middot; 大学院生</div>
+      <div class="testimonial-quote">半年で、海外学会で発表できるレベルまで来ました。</div>
+    </div>
+    <div class="testimonial reveal reveal--delay-2">
+      <div class="testimonial-photo"><div class="photo" data-label="[ 受講生 ]"></div></div>
+      <div class="testimonial-meta">S.H &middot; 40s &middot; 経営者</div>
+      <div class="testimonial-quote">ビジネスで使える英語が、ようやく腹落ちした感覚があります。</div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="testimonial-photo"><div class="photo" data-label="[ 受講生 ]"></div></div>
+      <div class="testimonial-meta">Y.N &middot; 20s &middot; 会社員</div>
+      <div class="testimonial-quote">英語の前に、人生について考える時間になりました。</div>
+    </div>
+    <div class="testimonial reveal reveal--delay-1">
+      <div class="testimonial-photo"><div class="photo" data-label="[ 受講生 ]"></div></div>
+      <div class="testimonial-meta">R.K &middot; 30s &middot; フリーランス</div>
+      <div class="testimonial-quote">「失敗していい」って言ってもらえたのが、何より大きかった。</div>
+    </div>
+    <div class="testimonial reveal reveal--delay-2">
+      <div class="testimonial-photo"><div class="photo" data-label="[ 受講生 ]"></div></div>
+      <div class="testimonial-meta">K.M &middot; 20s &middot; 学生</div>
+      <div class="testimonial-quote">Shunさんの遠回りエピソードに、めっちゃ救われました。</div>
+    </div>
+  </div>
+
+  <!-- Videos -->
+  <div class="testimonials-heading">
+    <h3 class="reveal">現場の温度</h3>
+  </div>
+  <div class="video-pair">
+    <div class="video-card reveal">
+      <div class="photo photo--video" data-label="[ 受講生対談動画 ]">
+        <span class="play-icon"></span>
+      </div>
+      <div class="video-caption">受講生対談</div>
+    </div>
+    <div class="video-card reveal reveal--delay-1">
+      <div class="photo photo--video" data-label="[ 講座中の雰囲気動画 ]">
+        <span class="play-icon"></span>
+      </div>
+      <div class="video-caption">講座の雰囲気</div>
+    </div>
+  </div>
+
+  <!-- Service detail -->
+  <div class="testimonials-heading">
+    <h3 class="reveal">サービス内容</h3>
+  </div>
+  <div class="service-detail">
+    <div class="service-detail-row reveal">
+      <div class="service-detail-label">Period</div>
+      <div class="service-detail-value">3ヶ月〜</div>
+    </div>
+    <div class="service-detail-row reveal">
+      <div class="service-detail-label">Format</div>
+      <div class="service-detail-value">オンライン1on1（週1）＋ 毎日のフィードバック</div>
+    </div>
+    <div class="service-detail-row reveal">
+      <div class="service-detail-label">Approach</div>
+      <div class="service-detail-value">言語が苦手だったコーチだから、「できないところ」に高い解像度で寄り添える</div>
+    </div>
+  </div>
+
+  <!-- Status callout -->
+  <div class="status-callout reveal" id="line-cta">
+    <div class="status-callout-eyebrow">Currently closed</div>
+    <p>現在は、新規募集を停止しています。<br>次回の募集案内は、公式LINEで先行してお届けします。</p>
+    <a href="#" class="line-cta line-cta--lg">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.66 2 10.18c0 2.62 1.6 4.95 4.1 6.5-.18.66-.66 2.4-.76 2.78-.12.48.18.48.38.34.16-.1 2.46-1.68 3.46-2.36.92.13 1.86.2 2.82.2 5.52 0 10-3.66 10-8.18S17.52 2 12 2z"/></svg>
+      次回募集を受け取る &middot; LINE
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     Oboeru
+     ============================================================ -->
+<section class="service-section service-section--alt" id="oboeru">
+  <div class="service-hero-photo service-hero-photo--alt">
+    <div class="photo photo--hanoi" data-label="[ Oboeru Hero / アプリ使用シーン or 記憶イメージ ]"></div>
+    <div class="service-hero-photo-overlay"></div>
+    <div class="service-hero-photo-content">
+      <div class="section-index reveal">Section 02</div>
+      <h2 class="section-title reveal reveal--delay-1">Oboeru</h2>
+      <p class="section-subtitle reveal reveal--delay-2">一人でも、コミュニティでも、続けられる</p>
+    </div>
+  </div>
+
+  <div class="service-intro reveal">
+    <p>単語を「覚える」ことを、もっと続けやすく。<br>一人で淡々と回すのも、コミュニティで仲間と励まし合うのも、自分次第。<br>言語が苦手だった僕がほしかったアプリを、自分で作った。</p>
+  </div>
+
+  <!-- App preview -->
+  <div class="app-preview">
+    <div class="app-preview-screens reveal">
+      <div class="app-screen">
+        <div class="photo" data-label="[ App Screen 1 ]"></div>
+      </div>
+      <div class="app-screen">
+        <div class="photo" data-label="[ App Screen 2 ]"></div>
+      </div>
+    </div>
+    <div class="app-preview-text reveal reveal--delay-1">
+      <h3>覚えるを、続けるに変える。</h3>
+      <p>独自のリピート設計で、忘れたタイミングだけ思い出させる。詰め込まず、なめらかに定着していく。</p>
+      <p>仲間の進捗が見えるコミュニティ機能で、孤独な暗記が「続ける文化」に変わる。</p>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="oboeru-features">
+    <div class="feature-card reveal">
+      <div class="feature-icon">i</div>
+      <div class="feature-title">Smart Repeat</div>
+      <div class="feature-desc">忘れる前に、ちょうど思い出す。記憶の谷に合わせた独自のリピート設計。</div>
+    </div>
+    <div class="feature-card reveal reveal--delay-1">
+      <div class="feature-icon">ii</div>
+      <div class="feature-title">Community</div>
+      <div class="feature-desc">挫折しがちな暗記を、仲間と一緒に。進捗の見える化で「続ける」が当たり前に。</div>
+    </div>
+    <div class="feature-card reveal reveal--delay-2">
+      <div class="feature-icon">iii</div>
+      <div class="feature-title">Visualize</div>
+      <div class="feature-desc">いま自分がどこまで来てるか、一目でわかる。可視化が、次の一歩を引き出す。</div>
+    </div>
+  </div>
+
+  <!-- CM Video -->
+  <div class="cm-video">
+    <div class="cm-video-frame reveal">
+      <div class="photo photo--video" data-label="[ Oboeru CM風動画 ]">
+        <span class="play-icon"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Limited offer -->
+  <div class="limited-offer reveal">
+    <div class="limited-offer-eyebrow">Limited offer</div>
+    <h3>いま LINE 登録で、<br>Shunとの30分の個別相談を無料で。</h3>
+    <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.9; margin-bottom:1rem;">アプリの使い方も、英語学習の悩みも、海外挑戦のことも、好きなだけ話せます。</p>
+    <div class="limited-offer-flow">LINE 登録 &nbsp;→&nbsp; アプリ &nbsp;→&nbsp; 相談予約</div>
+    <a href="#" class="line-cta line-cta--lg">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.66 2 10.18c0 2.62 1.6 4.95 4.1 6.5-.18.66-.66 2.4-.76 2.78-.12.48.18.48.38.34.16-.1 2.46-1.68 3.46-2.36.92.13 1.86.2 2.82.2 5.52 0 10-3.66 10-8.18S17.52 2 12 2z"/></svg>
+      30分の個別相談を予約する &middot; LINE
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     SNS
+     ============================================================ -->
+<section class="sns-section" id="sns">
+  <h2 class="sns-section-title reveal">Other channels</h2>
+  <p class="sns-section-subtitle reveal reveal--delay-1">他のチャンネルでも、Shunの日常を覗けます</p>
+  <div class="sns-grid reveal reveal--delay-2">
+    <a href="#" class="sns-link" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+      </svg>
+      <span class="sns-link-label">Instagram</span>
+    </a>
+    <a href="#" class="sns-link" aria-label="Threads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 21c-5 0-8-3.5-8-9s3-9 8-9c4 0 6.5 2 7 5"/>
+        <path d="M9 13c0-2 1.5-3.5 3.5-3.5 3 0 4 2 4 4 0 3-2.5 5-5.5 5-2 0-3.5-1-3.5-2.5"/>
+      </svg>
+      <span class="sns-link-label">Threads</span>
+    </a>
+    <a href="#" class="sns-link" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.5 6.5a5 5 0 01-3.5-1.5V15a5 5 0 11-5-5v3a2 2 0 102 2V2h3a4 4 0 003.5 4.5z"/>
+      </svg>
+      <span class="sns-link-label">TikTok</span>
+    </a>
+    <a href="#" class="sns-link" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/>
+      </svg>
+      <span class="sns-link-label">YouTube</span>
+    </a>
+    <a href="#" class="sns-link" aria-label="Note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="4" y="3" width="16" height="18" rx="1"/>
+        <line x1="8" y1="8" x2="16" y2="8"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+        <line x1="8" y1="16" x2="13" y2="16"/>
+      </svg>
+      <span class="sns-link-label">Note</span>
+    </a>
+    <a href="#" class="sns-link" aria-label="lit.link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.5 1.5"/>
+        <path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.5-1.5"/>
+      </svg>
+      <span class="sns-link-label">lit.link</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="footer-final-cta">
+    <p class="reveal">とりあえず、LINEで繋がっておく？</p>
+    <a href="#" class="line-cta line-cta--lg reveal reveal--delay-1">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.66 2 10.18c0 2.62 1.6 4.95 4.1 6.5-.18.66-.66 2.4-.76 2.78-.12.48.18.48.38.34.16-.1 2.46-1.68 3.46-2.36.92.13 1.86.2 2.82.2 5.52 0 10-3.66 10-8.18S17.52 2 12 2z"/></svg>
+      Shun の公式LINE
+    </a>
+  </div>
+  <div class="footer-meta">
+    <div class="footer-brand">Shun &middot; Global Coach</div>
+    <ul class="footer-links">
+      <li><a href="#">お問い合わせ</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">特定商取引法に基づく表記</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 Shun</div>
+  </div>
+</footer>
+
+<script>
+// ===========================================================================
+// Scroll reveal
+// ===========================================================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// ===========================================================================
+// Nav scroll state
+// ===========================================================================
+const nav = document.getElementById('siteNav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 40) nav.classList.add('is-scrolled');
+  else nav.classList.remove('is-scrolled');
+  lastScroll = y;
+}, { passive: true });
+
+// ===========================================================================
+// Subtle parallax on chapter photos
+// ===========================================================================
+const parallaxEls = document.querySelectorAll('.chapter-photo .photo, .hero .photo, .service-hero-photo .photo');
+const onScroll = () => {
+  const y = window.scrollY;
+  parallaxEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    const offset = (rect.top - window.innerHeight) * 0.08;
+    el.style.transform = `translate3d(0, ${-offset}px, 0)`;
+  });
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+
+</body>
+</html>
